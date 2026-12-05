@@ -37,7 +37,7 @@ jobs:
 
       - name: Extract Project
         run: |
-          unzip -q Kisan_Tubewell_Native_UI_Fixed_Project.zip -d project
+          unzip -q Kisan_Tubewell_Native_Enhanced_Project.zip -d project
 
       - name: Fix Build Configuration
         run: |
