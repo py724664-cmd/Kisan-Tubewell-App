@@ -1,4 +1,4 @@
-name: Build Native Kisan App
+name: Build Kisan Tubewell Profile Fix
 
 on:
   workflow_dispatch:
@@ -26,7 +26,7 @@ jobs:
       - name: Setup Android SDK
         uses: android-actions/setup-android@v4
 
-      - name: Install Android SDK
+      - name: Install SDK
         run: |
           sdkmanager --install "platforms;android-35" "build-tools;35.0.0"
 
@@ -35,40 +35,9 @@ jobs:
         with:
           gradle-version: '8.9'
 
-      - name: Extract Project
+      - name: Extract Updated Project
         run: |
-          unzip -q Kisan_Tubewell_Native_Enhanced_Project.zip -d project
-
-      - name: Fix Build Configuration
-        run: |
-          cat > project/KisanTubewellNative/app/build.gradle <<'EOF'
-          plugins {
-              id 'com.android.application'
-              id 'org.jetbrains.kotlin.android'
-          }
-
-          android {
-              namespace 'com.kisan.tubewell'
-              compileSdk 35
-
-              defaultConfig {
-                  applicationId 'com.kisan.tubewell'
-                  minSdk 23
-                  targetSdk 35
-                  versionCode 2
-                  versionName '2.0'
-              }
-
-              compileOptions {
-                  sourceCompatibility JavaVersion.VERSION_17
-                  targetCompatibility JavaVersion.VERSION_17
-              }
-
-              kotlinOptions {
-                  jvmTarget = '17'
-              }
-          }
-          EOF
+          unzip -q Kisan_Tubewell_Native_Profile_Due_Fix.zip -d project
 
       - name: Build APK
         run: |
@@ -78,6 +47,6 @@ jobs:
       - name: Upload APK
         uses: actions/upload-artifact@v4
         with:
-          name: Kisan-Tubewell-Native-APK
+          name: Kisan-Tubewell-Profile-Fix-APK
           path: project/KisanTubewellNative/app/build/outputs/apk/debug/app-debug.apk
           if-no-files-found: error
