@@ -35,9 +35,40 @@ jobs:
         with:
           gradle-version: '8.9'
 
-      - name: Extract Updated Project
+      - name: Extract Project
         run: |
           unzip -q Kisan_Tubewell_Native_Profile_Due_Fix.zip -d project
+
+      - name: Fix Java Kotlin Compatibility
+        run: |
+          cat > project/KisanTubewellNative/app/build.gradle <<'EOF'
+          plugins {
+              id 'com.android.application'
+              id 'org.jetbrains.kotlin.android'
+          }
+
+          android {
+              namespace 'com.kisan.tubewell'
+              compileSdk 35
+
+              defaultConfig {
+                  applicationId 'com.kisan.tubewell'
+                  minSdk 23
+                  targetSdk 35
+                  versionCode 3
+                  versionName '3.0'
+              }
+
+              compileOptions {
+                  sourceCompatibility JavaVersion.VERSION_17
+                  targetCompatibility JavaVersion.VERSION_17
+              }
+
+              kotlinOptions {
+                  jvmTarget = '17'
+              }
+          }
+          EOF
 
       - name: Build APK
         run: |
