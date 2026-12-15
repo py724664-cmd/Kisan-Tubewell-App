@@ -43,7 +43,7 @@ jobs:
           gradle -p extracted/Kisan_Tubewell_Updated assembleDebug --no-daemon
 
       - name: Upload APK
-        uses: actions/upload-artifact@v4l
+        uses: actions/upload-artifact@v4
         with:
           name: Kisan-Tubewell-APK
           path: extracted/Kisan_Tubewell_Updated/app/build/outputs/apk/debug/app-debug.apk
