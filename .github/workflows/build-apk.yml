@@ -1,4 +1,4 @@
-name: Build Kisan Tubewell APK
+name: Build Kisan Tubewell Modern APK
 
 on:
   workflow_dispatch:
@@ -37,10 +37,9 @@ jobs:
 
       - name: Extract Project
         run: |
-          mkdir -p project
-          unzip -q Kisan_Tubewell_Enhanced_Delete_PIN.zip -d project
+          unzip -q Kisan_Tubewell_Modern_Farmer_Cards.zip -d project
 
-      - name: Fix Java Kotlin Compatibility
+      - name: Configure Java Kotlin Compatibility
         run: |
           cat > project/KisanTubewellNative/app/build.gradle <<'EOF'
           plugins {
@@ -56,8 +55,8 @@ jobs:
                   applicationId 'com.kisan.tubewell'
                   minSdk 23
                   targetSdk 35
-                  versionCode 3
-                  versionName '3.0'
+                  versionCode 2
+                  versionName '2.0'
               }
 
               compileOptions {
@@ -79,6 +78,6 @@ jobs:
       - name: Upload APK
         uses: actions/upload-artifact@v4
         with:
-          name: Kisan-Tubewell-Delete-PIN-APK
+          name: Kisan-Tubewell-Modern-Farmer-Cards-APK
           path: project/KisanTubewellNative/app/build/outputs/apk/debug/app-debug.apk
           if-no-files-found: error
