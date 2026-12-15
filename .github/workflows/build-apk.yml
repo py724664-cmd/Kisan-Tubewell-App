@@ -36,7 +36,7 @@ jobs:
 
       - name: Extract ZIP
         run: |
-          unzip -o Kisan_Tubewell_UI_Profile_Update_v2.zip -d extracted
+          unzip -o Kisan_Tubewell_UI_Profile_Update_v4.zip -d extracted
 
       - name: Build APK
         run: |
