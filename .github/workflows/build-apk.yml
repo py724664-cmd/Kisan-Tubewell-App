@@ -1,70 +1,50 @@
 name: Build Kisan Tubewell APK
 
 on:
-workflow_dispatch:
-push:
-branches:
-- main
+  push:
+    branches:
+      - main
+  workflow_dispatch:
 
 permissions:
-contents: read
+  contents: read
 
 jobs:
-build:
-runs-on: ubuntu-latest
+  build:
+    runs-on: ubuntu-latest
 
-steps:
-  - name: Checkout Repository
-    uses: actions/checkout@v4
+    steps:
+      - name: Checkout
+        uses: actions/checkout@v4
 
-  - name: Setup Java 17
-    uses: actions/setup-java@v4
-    with:
-      distribution: temurin
-      java-version: '17'
+      - name: Java Setup
+        uses: actions/setup-java@v4
+        with:
+          distribution: temurin
+          java-version: '17'
 
-  - name: Setup Android SDK
-    uses: android-actions/setup-android@v4
+      - name: Android SDK Setup
+        uses: android-actions/setup-android@v4
 
-  - name: Install Android SDK
-    run: |
-      sdkmanager --install "platforms;android-35" "build-tools;35.0.0"
+      - name: Install SDK
+        run: sdkmanager "platforms;android-35" "build-tools;35.0.0"
 
-  - name: Setup Gradle 8.9
-    uses: gradle/actions/setup-gradle@v4
-    with:
-      gradle-version: '8.9'
+      - name: Gradle Setup
+        uses: gradle/actions/setup-gradle@v4
+        with:
+          gradle-version: '8.9'
 
-  - name: Extract ZIP File
-    run: |
-      ZIP_FILE="Kisan_Tubewell_UI_Profile_Update.zip"
+      - name: Extract ZIP
+        run: |
+          unzip -o Kisan_Tubewell_UI_Profile_Update.zip -d extracted
 
-      if [ ! -f "$ZIP_FILE" ]; then
-        echo "ERROR: ZIP file repository root mein nahi mili!"
-        ls -la
-        exit 1
-      fi
+      - name: Build APK
+        run: |
+          gradle -p extracted/Kisan_Tubewell_Updated assembleDebug --no-daemon
 
-      mkdir -p extracted
-      unzip -o "$ZIP_FILE" -d extracted
-
-  - name: Check Android Project
-    run: |
-      PROJECT_DIR="extracted/Kisan_Tubewell_Updated"
-
-      test -f "$PROJECT_DIR/settings.gradle"
-      test -f "$PROJECT_DIR/app/build.gradle"
-      test -f "$PROJECT_DIR/app/src/main/java/com/kisan/tubewell/MainActivity.kt"
-
-      echo "Android project successfully found!"
-
-  - name: Build Debug APK
-    run: |
-      gradle -p extracted/Kisan_Tubewell_Updated assembleDebug --no-daemon --stacktrace
-
-  - name: Upload APK
-    uses: actions/upload-artifact@v4
-    with:
-      name: Kisan-Tubewell-Updated-APK
-      path: extracted/Kisan_Tubewell_Updated/app/build/outputs/apk/debug/app-debug.apk
-      if-no-files-found: error
+      - name: Upload APK
+        uses: actions/upload-artifact@v4
+        with:
+          name: Kisan-Tubewell-APK
+          path: extracted/Kisan_Tubewell_Updated/app/build/outputs/apk/debug/app-debug.apk
+          if-no-files-found: error
